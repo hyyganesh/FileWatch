@@ -1,5 +1,4 @@
-# FileWatch
-Python SHA-256 File Integrity Monitor
+
 FileWatch – File Integrity Monitor
 
 Project Overview
@@ -14,7 +13,7 @@ Features
 - Supports multiple files in a folder.
 - Reads files in binary mode.
 - Processes files in 4096-byte chunks.
-- Detects file modifications by comparing hashes.
+- Detects file modifications through hash comparison.
 - Handles missing or unreadable files without crashing.
 
 Technologies Used
@@ -22,25 +21,22 @@ Technologies Used
 - Python 3
 - hashlib
 - pathlib
-- Pydroid 3 (Android development environment)
+- Pydroid 3
 
 Project Structure
 
 FileWatch/
-│
 ├── filewatch.py
 ├── create_files.py
 ├── modify_file.py
 ├── test_errors.py
 ├── README.md
-│
 ├── test_folder/
 │   ├── file1.txt
 │   ├── file2.txt
 │   ├── file3.txt
 │   ├── file4.txt
 │   └── file5.txt
-│
 └── screenshots/
     ├── 01_original_hashes.jpg
     ├── 02_modified_hashes.jpg
@@ -51,17 +47,17 @@ How It Works
 
 1. The program scans the test folder.
 2. It reads each file in binary mode.
-3. It calculates the SHA-256 hash using Python's hashlib module.
-4. It displays the hash for each file.
+3. It calculates the SHA-256 hash using hashlib.
+4. It displays the hash of each file.
 5. When a file is modified, its hash changes.
 6. Unmodified files retain their original hashes.
 
 How to Run
 
 1. Install Python 3.
-2. Download or clone this repository.
-3. Make sure the "test_folder" contains the sample files.
-4. Run the following command:
+2. Clone or download this repository.
+3. Ensure the test_folder contains the sample files.
+4. Run:
 
 python filewatch.py
 
@@ -70,7 +66,7 @@ Testing and Results
 The project was tested using five sample text files.
 
 - Original file hashes were generated successfully.
-- Changing one character in "file1.txt" produced a different SHA-256 hash.
+- Changing one character in file1.txt produced a different SHA-256 hash.
 - Unchanged files retained their original hashes.
 - Repeated hashing of unchanged files produced consistent results.
 - Missing-file handling was tested successfully.
@@ -87,10 +83,10 @@ Learning Outcomes
 - Understanding SHA-256 cryptographic hashing.
 - Learning file integrity monitoring.
 - Detecting file modifications using hash comparison.
-- Working with Python file handling and exception handling.
-- Understanding ethical cybersecurity practices.
+- Python file handling and exception handling.
+- Ethical cybersecurity practices.
 
-Internship
+Internship Details
 
 Program: SkillMe Cybersecurity Internship
 Project: FileWatch – File Integrity Monitor
