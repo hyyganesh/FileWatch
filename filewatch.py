@@ -1,47 +1,140 @@
 
 import hashlib
+import json
 from pathlib import Path
 
+# Project paths
+BASE_DIR = Path(__file__).resolve().parent
+TEST_FOLDER = BASE_DIR / "test_folder"
+BASELINE_FILE = BASE_DIR / "baseline.json"
+
+
+# Calculate SHA-256 hash
 def hash_file(path):
-    """Calculate SHA-256 hash of a file."""
-    sha256 = hashlib.sha256()
+    sha = hashlib.sha256()
 
-    try:
-        with open(path, "rb") as file:
-            while True:
-                chunk = file.read(4096)
+    with open(path, "rb") as file:
+        for chunk in iter(lambda: file.read(4096), b""):
+            sha.update(chunk)
 
-                if not chunk:
-                    break
-
-                sha256.update(chunk)
-
-        return sha256.hexdigest()
-
-    except OSError as error:
-        print(f"Error reading {path}: {error}")
-        return None
+    return sha.hexdigest()
 
 
-def main():
-    folder = Path(__file__).resolve().parent / "test_folder"
+# Scan folder and create file hash dictionary
+def snapshot(folder):
+    folder = Path(folder)
+    result = {}
 
     if not folder.exists():
-        print("Test folder not found!")
-        return
+        print("Folder does not exist:", folder)
+        return result
 
-    print("\nFILEWATCH - FILE INTEGRITY MONITOR")
-    print("=" * 50)
+    for path in folder.rglob("*"):
+        if path.is_file():
+            try:
+                relative_path = str(path.relative_to(folder))
+                result[relative_path] = hash_file(path)
 
-    for file_path in sorted(folder.iterdir()):
-        if file_path.is_file():
-            result = hash_file(file_path)
+            except OSError as error:
+                print("Cannot read file:", path, error)
 
-            if result:
-                print(f"\nFile: {file_path.name}")
-                print(f"SHA-256: {result}")
+    return result
 
-    print("\nScanning completed!")
+
+# Create and save baseline
+def create_baseline(folder, baseline_file):
+    data = snapshot(folder)
+
+    with open(baseline_file, "w") as file:
+        json.dump(data, file, indent=4)
+
+    print("\nBaseline created successfully!")
+    print("Files recorded:", len(data))
+
+
+# Compare current files with baseline
+def check_changes(folder, baseline_file):
+
+    if not baseline_file.exists():
+        print("Baseline not found. Create baseline first.")
+        return None
+
+    try:
+        with open(baseline_file, "r") as file:
+            old = json.load(file)
+
+    except (OSError, json.JSONDecodeError) as error:
+        print("Cannot load baseline:", error)
+        return None
+
+    new = snapshot(folder)
+
+    old_files = set(old.keys())
+    new_files = set(new.keys())
+
+    added = sorted(new_files - old_files)
+    deleted = sorted(old_files - new_files)
+
+    modified = sorted(
+        path for path in old_files & new_files
+        if old[path] != new[path]
+    )
+
+    unchanged = sorted(
+        path for path in old_files & new_files
+        if old[path] == new[path]
+    )
+
+    print("\n========== FILEWATCH REPORT ==========")
+
+    print("\nADDED FILES:")
+    print(added or "None")
+
+    print("\nMODIFIED FILES:")
+    print(modified or "None")
+
+    print("\nDELETED FILES:")
+    print(deleted or "None")
+
+    print("\nUNCHANGED FILES:")
+    print(unchanged or "None")
+
+    print("\n======================================")
+
+    return {
+        "added": added,
+        "modified": modified,
+        "deleted": deleted,
+        "unchanged": unchanged
+    }
+
+
+# Main menu
+def main():
+
+    TEST_FOLDER.mkdir(parents=True, exist_ok=True)
+
+    while True:
+
+        print("\n====== FILEWATCH MONITOR ======")
+        print("1. Create baseline")
+        print("2. Check file changes")
+        print("3. Exit")
+
+        choice = input("Choose an option: ").strip()
+
+        if choice == "1":
+            create_baseline(TEST_FOLDER, BASELINE_FILE)
+
+        elif choice == "2":
+            check_changes(TEST_FOLDER, BASELINE_FILE)
+
+        elif choice == "3":
+            print("Program closed.")
+            break
+
+        else:
+            print("Invalid option. Try again.")
 
 
 if __name__ == "__main__":
