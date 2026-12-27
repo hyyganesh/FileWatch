@@ -1,93 +1,73 @@
+FILEWATCH – File Integrity Monitoring System
 
-FileWatch – File Integrity Monitor
-
-Project Overview
-
-FileWatch is a Python-based File Integrity Monitoring tool developed as part of the SkillMe Cybersecurity Internship.
-
-It uses the SHA-256 hashing algorithm to calculate file hashes and detect unauthorized or accidental changes in files.
+A Python-based File Integrity Monitoring (FIM) tool that detects changes in files using cryptographic hashing.
 
 Features
 
-- Calculates SHA-256 hashes of files.
-- Supports multiple files in a folder.
-- Reads files in binary mode.
-- Processes files in 4096-byte chunks.
-- Detects file modifications through hash comparison.
-- Handles missing or unreadable files without crashing.
+- Generate file integrity baselines.
+- Detect newly added files.
+- Identify modified files.
+- Detect deleted files.
+- Identify unchanged files.
+- Store baseline snapshots in JSON.
+- Automated testing using pytest.
 
 Technologies Used
 
 - Python 3
-- hashlib
-- pathlib
-- Pydroid 3
+- SHA-256 Hashing
+- JSON
+- Pytest
+- pathlib / os
 
 Project Structure
 
-FileWatch/
+FILEWATCH/
 ├── filewatch.py
-├── create_files.py
-├── modify_file.py
-├── test_errors.py
-├── README.md
+├── baseline.json
+├── test_filewatch.py
 ├── test_folder/
-│   ├── file1.txt
-│   ├── file2.txt
-│   ├── file3.txt
-│   ├── file4.txt
-│   └── file5.txt
-└── screenshots/
-    ├── 01_original_hashes.jpg
-    ├── 02_modified_hashes.jpg
-    ├── 03_repeat_hashes.jpg
-    └── 04_error_handling.jpg
+└── README.md
 
-How It Works
+Installation
 
-1. The program scans the test folder.
-2. It reads each file in binary mode.
-3. It calculates the SHA-256 hash using hashlib.
-4. It displays the hash of each file.
-5. When a file is modified, its hash changes.
-6. Unmodified files retain their original hashes.
+pip install pytest
 
-How to Run
+Usage
 
-1. Install Python 3.
-2. Clone or download this repository.
-3. Ensure the test_folder contains the sample files.
-4. Run:
+Create a baseline:
 
-python filewatch.py
+python filewatch.py baseline test_folder
 
-Testing and Results
+Check file changes:
 
-The project was tested using five sample text files.
+python filewatch.py check test_folder
 
-- Original file hashes were generated successfully.
-- Changing one character in file1.txt produced a different SHA-256 hash.
-- Unchanged files retained their original hashes.
-- Repeated hashing of unchanged files produced consistent results.
-- Missing-file handling was tested successfully.
-- Existing-file hashing was tested successfully.
+Run tests:
 
-Ethical and Legal Note
+python -m pytest -v
 
-This project is intended for educational purposes and for monitoring files that you own or have permission to inspect.
+Detection Categories
 
-Do not use this tool to access, monitor, or modify files without proper authorization.
+- Added Files
+- Modified Files
+- Deleted Files
+- Unchanged Files
+
+Testing
+
+The project currently has 7 passing pytest tests.
 
 Learning Outcomes
 
-- Understanding SHA-256 cryptographic hashing.
-- Learning file integrity monitoring.
-- Detecting file modifications using hash comparison.
-- Python file handling and exception handling.
-- Ethical cybersecurity practices.
+- File hashing and integrity monitoring.
+- Directory traversal.
+- JSON data storage.
+- Snapshot comparison using dictionaries and sets.
+- Automated testing.
 
-Internship Details
+Author
 
-Program: SkillMe Cybersecurity Internship
-Project: FileWatch – File Integrity Monitor
-Week: 1 – Hashing Files in Python
+P. Ganesh
+
+Cybersecurity Student
