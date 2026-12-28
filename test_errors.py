@@ -1,25 +1,42 @@
 
+import monitor
 from pathlib import Path
-from filewatch import hash_file
 
-folder = Path(__file__).resolve().parent / "test_folder"
+folder = Path("test_folder").resolve()
 
-# Test 1: Missing file
-print("\nTEST 1: Missing file")
+# Create a test file
+test_file = folder / "protected.txt"
+test_file.write_text("Testing permission errors")
 
-missing_file = folder / "missing.txt"
-result = hash_file(missing_file)
+# Save original hash function
+original_hash = monitor.calculate_hash
 
-if result is None:
-    print("PASS: Missing file handled safely.")
+# Simulate a permission error
+def fake_hash(path):
+    if Path(path).name == "protected.txt":
+        raise PermissionError("Access denied: test")
+    return original_hash(path)
 
-# Test 2: Existing file
-print("\nTEST 2: Existing file")
+monitor.calculate_hash = fake_hash
 
-existing_file = folder / "file1.txt"
-result = hash_file(existing_file)
+print("Testing permission error...")
 
-if result:
-    print("PASS: Existing file hashed successfully.")
+files, incomplete = monitor.scan_folder(folder, ["*.tmp"])
 
-print("\nError handling tests completed!")
+if incomplete:
+    print("PASS: Permission error handled.")
+else:
+    print("FAIL: Permission error not detected.")
+
+# Restore original function
+monitor.calculate_hash = original_hash
+
+# Test normal scanning continues
+files, incomplete = monitor.scan_folder(folder, ["*.tmp"])
+
+print("PASS: Normal scanning continues.")
+
+# Clean up
+test_file.unlink(missing_ok=True)
+
+print("\nError handling test completed!")

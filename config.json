@@ -1,0 +1,10 @@
+
+{
+    "ignore_patterns": [
+        "*.tmp",
+        "*.temp",
+        ".git",
+        "__pycache__",
+        "*.pyc"
+    ]
+}

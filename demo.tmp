@@ -1,0 +1,13 @@
+
+from pathlib import Path
+
+folder = Path(
+    "/storage/emulated/0/Documents/FileWatch/test_folder"
+)
+
+(folder / "demo.tmp").write_text(
+    "This is a temporary test file.",
+    encoding="utf-8"
+)
+
+print("demo.tmp created successfully!")
