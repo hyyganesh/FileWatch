@@ -1,135 +1,69 @@
-🔐 FileWatch – File Integrity Monitor
 
-A Python-based File Integrity Monitoring System
+# FileWatch – File Integrity Monitor
 
-📌 Project Overview
+## Project Description
+FileWatch is a Python-based file integrity monitoring tool.
+It uses SHA-256 hashing to detect added, modified and deleted files.
 
-FileWatch is a Python-based security tool that continuously monitors a folder and detects changes in files using SHA-256 hashing.
+## Features
+- SHA-256 file hashing
+- Baseline creation and comparison
+- Added file detection
+- Modified file detection
+- Deleted file detection
+- Continuous folder monitoring
+- Timestamp-based logging
+- Error handling
+- HTML integrity dashboard
+- Change history report
 
-It helps identify unauthorized file modifications, newly created files and deleted files.
+## Project Files
+- filewatch.py – Main monitoring program
+- baseline.json – Saved file baseline
+- filewatch.log – Monitoring activity log
+- test_filewatch.py – Automated tests
+- report.py – Dashboard and report generator
+- integrity_report.html – Generated report
+- test_folder – Files being monitored
 
-This project was developed as part of my SkillMe Remote Cybersecurity Internship – Week 3.
+## How to Run
 
-🎯 Features
+1. Open the project in Python.
+2. Run the baseline command to create a baseline.
+3. Run the check command to detect changes.
+4. Run the watch command for continuous monitoring.
+5. Run report.py to generate the HTML dashboard.
+6. Open integrity_report.html in a browser.
 
-- Continuous Monitoring: Automatically scans folders every 5 seconds.
-- File Modification Detection: Detects changes using SHA-256 hashes.
-- New File Detection: Identifies newly created files.
-- Deleted File Detection: Detects removed files.
-- Activity Logging: Records events with timestamps in "filewatch.log".
-- Ignore Rules: Ignores unwanted files using configurable patterns.
-- Error Handling: Handles permission errors and disappearing files without stopping the monitor.
-- Terminal Alerts: Displays coloured alerts when changes are detected.
-- Graceful Shutdown: Stops monitoring safely using Ctrl+C.
+## Limitations
 
-🛠️ Technologies Used
+1. If an attacker changes both the monitored file and baseline,
+   unauthorized changes may not be detected.
+   Reduction: Protect the baseline and keep secure backups.
 
-- Python 3
+2. File permission restrictions can prevent scanning.
+   Reduction: Use appropriate permissions and log access errors.
+
+3. The monitoring tool may miss changes while it is not running.
+   Reduction: Keep monitoring active and perform regular checks.
+
+4. SHA-256 hashes detect changes but do not identify who made them.
+   Reduction: Use additional access and audit logging.
+
+## Ethical Note
+
+This tool is intended only for folders and systems
+owned by the user or monitored with written permission.
+
+Unauthorized monitoring or scanning is not permitted.
+
+## Technologies Used
+- Python
 - hashlib
-- os
-- time
-- json
-- fnmatch
 - pathlib
+- json
 - logging
+- HTML and CSS
 
-📂 Project Structure
-
-FileWatch/
-│
-├── monitor.py
-├── config.json
-├── filewatch.log
-├── README.md
-│
-└── test_folder/
-    └── test.txt
-
-⚙️ Configuration
-
-The "config.json" file contains patterns for files and folders to ignore.
-
-Example:
-
-{
-    "ignore_patterns": [
-        "*.tmp",
-        "*.temp",
-        ".git",
-        "__pycache__",
-        "*.pyc"
-    ]
-}
-
-🚀 How to Run
-
-Step 1: Open the project
-
-Open the FileWatch project in Python 3 or Pydroid 3.
-
-Step 2: Start monitoring
-
-Run:
-
-python monitor.py
-
-Step 3: Select monitoring
-
-Choose option "1" and enter your folder path.
-
-Example:
-
-test_folder
-
-The program will continuously monitor the selected folder every 5 seconds.
-
-Step 4: Stop monitoring
-
-Press Ctrl+C to stop the monitoring process safely.
-
-🧪 Testing Results
-
-The following features were tested:
-
-Test Case| Result
-Modified file detection| Passed
-New file detection| Passed
-Deleted file detection| Passed
-Ignored temporary files| Passed
-Activity logging| Passed
-Simulated permission error| Passed
-Clean shutdown| Passed
-
-📝 Logging
-
-All monitoring activities are recorded in:
-
-filewatch.log
-
-Example log entries:
-
-INFO | Monitoring started
-WARNING | MODIFIED FILE: file1.txt
-WARNING | NEW FILE: newfile.txt
-WARNING | DELETED FILE: newfile.txt
-ERROR | File error protected.txt: Access denied
-
-🎓 Internship Milestone
-
-Internship: SkillMe Remote Cybersecurity Internship
-
-Project: FileWatch – File Integrity Monitor
-
-Milestone: Week 3 – Continuous Monitoring and Alerts
-
-👨‍💻 Author
-
+## Author
 Ganesh Pillila
-
-GitHub: https://github.com/hyyganesh
-
----
-
-Built with Python as part of my cybersecurity learning journey. Learning by building! 🚀
-
-#Cybersecurity #Python #FileIntegrityMonitoring #SkillMe #Internship
